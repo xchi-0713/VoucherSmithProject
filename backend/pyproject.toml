@@ -1,0 +1,49 @@
+[project]
+name = "vouchersmith-backend"
+version = "0.1.0"
+description = "VoucherSmith - 基于 AgentScope 2.0 的对话式凭证智能体"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "agentscope[vdb-milvus]>=2.0.13,<2.1",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "aiomysql>=0.2",
+    "pydantic-settings>=2.0",
+    "pypdfium2>=4.30",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+# OCR 为可选功能（扫描件发票兜底）。旧的 rapidocr_onnxruntime 不支持 Python 3.13，
+# 请手动安装可用的版本，例如：pip install rapidocr
+ocr = []
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "aiosqlite>=0.20",
+    "httpx>=0.27",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = { find = { where = ["."], include = ["app*"] } }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]

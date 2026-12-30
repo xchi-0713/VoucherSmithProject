@@ -22,12 +22,12 @@ class Settings(BaseSettings):
     )
 
     # ---------- DeepSeek 对话模型 ----------
-    deepseek_api_key: str = "sk-f830698f75d84ef798cc4f01e9312367"
+    deepseek_api_key: str = ""
     deepseek_model: str = "deepseek-v4-pro"
     deepseek_base_url: str | None = None
 
     #百炼embedding模型
-    embedding_api_key: str = "sk-ws-H.XXDYLHY.aZNN.MEUCIEmTUO1cfOcI37JkYIsTbMzQY_vgxctdaNiHBeBEJxqpAiEA5YfcOkAArUKwNSL0oiH5Mei2C0Ig1WhQ-uW4CvxEqaM"
+    embedding_api_key: str = ""
     embedding_model: str = "text-embedding-v3"
     embedding_base_url: str = "https://ws-p1asd0tv48gfvfqg.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
 

@@ -53,7 +53,7 @@ async def create_voucher(
                     "link": f"/vouchers/{existing.id}",
                 }
 
-        raw_lines = [line.model_dump() for line in lines]
+        raw_lines = list(lines)
         # 合计必须等于发票价税合计
         total = Decimal(str(invoice.total_amount))
         debit_sum = sum((Decimal(str(line.debit)) for line in lines), Decimal("0"))

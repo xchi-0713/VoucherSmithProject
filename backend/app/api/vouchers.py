@@ -96,7 +96,7 @@ async def list_vouchers(
         await db.execute(
             select(Voucher).where(*conds).order_by(Voucher.id.desc()).offset((page - 1) * size).limit(size)
         )
-    ).scalars().all()
+    ).unique().scalars().all()
     return VoucherPage(total=int(total), items=[_out(v) for v in rows])
 
 

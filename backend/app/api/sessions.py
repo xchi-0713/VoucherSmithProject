@@ -2,11 +2,11 @@
 import json
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..core.deps import CurrentUserId, ensure_session_owner
-from ..db.models import ChatSession, Message
+from ..db.models import ChatSession, FileRecord, Message
 from ..db.session import get_db
 from ..schemas import MessageInfo, SessionCreate, SessionInfo
 
@@ -70,8 +70,13 @@ async def list_messages(session_id: int, user_id: CurrentUserId, db: AsyncSessio
 
 @router.delete("/{session_id}")
 async def delete_session(session_id: int, user_id: CurrentUserId, db: AsyncSession = Depends(get_db)):
+    """删除会话及其消息。会话中上传过的文件只解除与该会话的关联、不删除——
+    文件可能已被发票 / 凭证引用，凭证属于财务记录，不应随对话一起消失。"""
     session = await ensure_session_owner(db, session_id, user_id)
-    await db.delete(session)
+    await db.execute(
+        update(FileRecord).where(FileRecord.session_id == session.id).values(session_id=None)
+    )
+    await db.delete(session)  # messages 由 ORM cascade 一并删除
     await db.commit()
     return {"ok": True}
 

@@ -53,11 +53,10 @@ async def create_voucher(
                     "link": f"/vouchers/{existing.id}",
                 }
 
-        raw_lines = list(lines)
-        # 合计必须等于发票价税合计
+        raw_lines = [dict(line) for line in lines]
         total = Decimal(str(invoice.total_amount))
-        debit_sum = sum((Decimal(str(line.debit)) for line in lines), Decimal("0"))
-        credit_sum = sum((Decimal(str(line.credit)) for line in lines), Decimal("0"))
+        debit_sum = sum((Decimal(str(line["debit"])) for line in raw_lines), Decimal("0"))
+        credit_sum = sum((Decimal(str(line["credit"])) for line in raw_lines), Decimal("0"))
         if debit_sum != total or credit_sum != total:
             return error(
                 f"分录借方合计 {debit_sum}、贷方合计 {credit_sum}，与发票价税合计 {total} 不一致，请调整金额后重试。"
